@@ -135,11 +135,13 @@ const paint=async()=>{
   try{await Promise.race([Promise.all([document.fonts.load('800 90px Gabarito'),document.fonts.load('500 50px Gabarito')]),new Promise(r=>setTimeout(r,2500))])}catch{}
   const art=await artImage(),cv=document.createElement('canvas'),c=cv.getContext('2d'),X=60,W=960,P=64;
   const wrap=(font,t,w)=>{c.font=font;return lines(c,t,w)};
-  const fn=`800 88px ${F}`,fg=`500 52px ${F}`,fs=`500 40px ${F}`;
-  const giftText=n=>{const t=val('r'+n),ta=val('t'+n);return ta?`Regalo: ${t} — Detalles: ${ta}`:`Regalo: ${t}`};
-  const name=wrap(fn,val('name'),W-2*P),gifts=[1,2,3].map(n=>wrap(fg,giftText(n),W-2*P-112));
-  const top=590,gh=gifts.map(g=>Math.max(80,g.length*62)+34);
-  const ph=P+48+name.length*94+34+gh.reduce((a,b)=>a+b,0)+P-24;
+  const fn=`800 88px ${F}`,fg=`500 52px ${F}`,fs=`500 40px ${F}`,fh=`800 38px ${F}`;
+  const giftW=430,gap=24,colGiftX=X+P+112,colDetailX=colGiftX+giftW+gap,detailW=W-2*P-112-giftW-gap;
+  const name=wrap(fn,val('name'),W-2*P);
+  const giftLines=[1,2,3].map(n=>wrap(fg,val('r'+n),giftW));
+  const detailLines=[1,2,3].map(n=>val('t'+n)?wrap(fg,val('t'+n),detailW):[]);
+  const top=590,headH=66,gh=giftLines.map((g,i)=>Math.max(80,Math.max(g.length,detailLines[i].length)*62)+34);
+  const ph=P+48+name.length*94+34+headH+gh.reduce((a,b)=>a+b,0)+P-24;
   cv.width=1080;cv.height=top+ph+150;
   c.fillStyle=color;c.fillRect(0,0,cv.width,cv.height);
   c.textBaseline='middle';c.textAlign='center';c.fillStyle='#fff';c.font=`800 118px ${F}`;c.fillText('Amigo navideño',540,112);
@@ -147,14 +149,20 @@ const paint=async()=>{
   c.fillStyle='#fff';c.beginPath();c.moveTo(X,top);c.lineTo(X+W,top);c.arcTo(X+W,top+ph,X,top+ph,34);c.arcTo(X,top+ph,X,top,34);c.closePath();c.fill();
   c.textAlign='left';let y=top+P;
   const put=(font,col,ls,x,h)=>{c.font=font;c.fillStyle=col;for(const l of ls){c.fillText(l,x,y+h/2);y+=h}};
+  const putAt=(font,col,ls,x,yStart,h)=>{c.font=font;c.fillStyle=col;let yy=yStart;for(const l of ls){c.fillText(l,x,yy+h/2);yy+=h}};
   put(fs,darken(color,.62),['Lista de opciones de'],X+P,48);
   put(fn,'#3a0610',name,X+P,94);y+=34;
+  c.font=fh;c.fillStyle=darken(color,.62);
+  c.fillText('Regalo',colGiftX,y+headH/2);c.fillText('Detalles',colDetailX,y+headH/2);
+  y+=headH;
   const col=[['#ffc72c','#3a0610'],['#ff9db5','#3a0610'],['#0f8b8d','#fff']];
-  gifts.forEach((g,i)=>{
-    const y0=y,h=gh[i]-34;
+  giftLines.forEach((g,i)=>{
+    const y0=y,h=gh[i]-34,d=detailLines[i];
     c.fillStyle=col[i][0];c.beginPath();c.arc(X+P+40,y0+40,40,0,7);c.fill();
     c.fillStyle=col[i][1];c.font=`800 46px ${F}`;c.textAlign='center';c.fillText(i+1,X+P+40,y0+42);c.textAlign='left';
-    y=y0+(g.length===1?9:0);put(fg,'#3a0610',g,X+P+112,62);y=y0+h+34;
+    putAt(fg,'#3a0610',g,colGiftX,y0+(g.length===1?9:0),62);
+    if(d.length)putAt(fg,'#3a0610',d,colDetailX,y0+(d.length===1?9:0),62);
+    y=y0+h+34;
   });
   c.textAlign='center';c.font=`800 46px ${F}`;c.fillStyle='#ffd95e';c.fillText('Máximo $50.000 por regalo',540,top+ph+76);
   return cv;
