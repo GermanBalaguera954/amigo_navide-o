@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Amigo navideño</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;800&display=swap">
+<style>
+:root{color-scheme:light;--red:#c4162a;--deep:#9c0d20;--ink:#3a0610;--sun:#ffc72c;--pink:#ff9db5;--teal:#0f8b8d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--red);color:#fff;font:500 17px/1.5 Gabarito,"Trebuchet MS",sans-serif;overflow-x:clip}
+main{max-width:620px;margin:auto;padding:28px 16px 48px}
+h1{font-size:clamp(38px,10vw,52px);line-height:1.05;font-weight:800;margin:0 0 8px;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+#art{display:block;width:100%;height:auto;margin-top:12px}
+.wrap{opacity:0;transform:translateY(-14px);transition:opacity .3s,transform .3s}
+.on .wrap{opacity:1;transform:none}
+.on .plain{opacity:0}
+</style>
+<section id="make">
+<h1>Amigo navideño</h1>
+<p>Escribe tres regalos que te gustaría recibir. Cada uno puede costar máximo $50.000.</p>
+<svg id="art" viewBox="0 0 600 250" role="img" aria-label="Tres regalos que se envuelven a medida que llenas tus opciones">
+<path d="M-10 14Q150 78 300 24T610 18" fill="none" stroke="#6d0615" stroke-width="4"/>
+<g stroke="#6d0615" stroke-width="2"><ellipse cx="60" cy="50" rx="9" ry="13" fill="#ffc72c"/><ellipse cx="150" cy="65" rx="9" ry="13" fill="#ff9db5"/><ellipse cx="240" cy="55" rx="9" ry="13" fill="#5fd0c8"/><ellipse cx="335" cy="28" rx="9" ry="13" fill="#ffc72c"/><ellipse cx="430" cy="21" rx="9" ry="13" fill="#ff9db5"/><ellipse cx="530" cy="35" rx="9" ry="13" fill="#5fd0c8"/></g>
+<rect y="226" width="600" height="24" fill="#9c0d20"/>
+<g id="g1"><rect x="50" y="130" width="140" height="100" fill="#d9a066"/><rect x="42" y="112" width="156" height="28" rx="3" fill="#e8b880"/><path d="M160 140h30v90h-30z" fill="#b97f48"/><text class="plain" x="112" y="200" font-size="46" font-weight="800" fill="#7a4a1f" text-anchor="middle">1</text>
+<g class="wrap"><path d="M50 130h140v100H50z" fill="#ffc72c"/><path d="M160 140h30v90h-30z" fill="#e8a800"/><rect x="42" y="112" width="156" height="28" rx="3" fill="#ffd95e"/><path d="M108 112h24v118h-24z" fill="#0f8b8d"/><path d="M120 112C80 116 66 74 90 74s30 38 30 38 6-38 30-38 10 42-30 38z" fill="#13a5a6" stroke="#0a6567" stroke-width="3"/></g></g>
+<g id="g2"><rect x="238" y="96" width="124" height="134" fill="#d9a066"/><rect x="230" y="78" width="140" height="28" rx="3" fill="#e8b880"/><path d="M334 106h28v124h-28z" fill="#b97f48"/><text class="plain" x="292" y="185" font-size="46" font-weight="800" fill="#7a4a1f" text-anchor="middle">2</text>
+<g class="wrap"><path d="M238 96h124v134H238z" fill="#ff9db5"/><path d="M334 106h28v124h-28z" fill="#e9708f"/><rect x="230" y="78" width="140" height="28" rx="3" fill="#ffbccd"/><path d="M288 78h24v152h-24z" fill="#fff"/><path d="M300 78C260 82 246 42 270 42s30 36 30 36 6-36 30-36 10 40-30 36z" fill="#fff" stroke="#c94b6c" stroke-width="3"/></g></g>
+<g id="g3"><rect x="410" y="146" width="140" height="84" fill="#d9a066"/><rect x="402" y="128" width="156" height="28" rx="3" fill="#e8b880"/><path d="M520 156h30v74h-30z" fill="#b97f48"/><text class="plain" x="472" y="209" font-size="46" font-weight="800" fill="#7a4a1f" text-anchor="middle">3</text>
+<g class="wrap"><path d="M410 146h140v84H410z" fill="#0f8b8d"/><path d="M520 156h30v74h-30z" fill="#0a6567"/><rect x="402" y="128" width="156" height="28" rx="3" fill="#22aaa8"/><path d="M468 128h24v102h-24z" fill="#ffc72c"/><path d="M480 128C440 132 426 90 450 90s30 38 30 38 6-38 30-38 10 42-30 38z" fill="#ffd95e" stroke="#b98500" stroke-width="3"/></g></g>
+</svg>
+<style>
+form{background:#fff;color:var(--ink);padding:22px 18px;border-radius:0 0 14px 14px}
+label{display:block;font-size:15px;margin-bottom:4px}
+input{width:100%;height:48px;border:2px solid #d3aeb4;border-radius:8px;padding:0 12px;font:inherit;color:var(--ink);background:#fff}
+input::placeholder{color:#94757b}
+input:focus{outline:3px solid var(--sun);border-color:var(--ink)}
+input[aria-invalid=true]{border-color:var(--red)}
+.row{margin-top:16px}
+.f{margin-top:16px}
+.err{color:#b00f22;font-size:15px}
+.err:empty{display:none}
+h2{font-size:20px;line-height:1.2;margin:28px 0 8px}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.go>*{flex:1 1 150px;min-height:52px;border-radius:10px;font:800 17px/1.2 Gabarito,"Trebuchet MS",sans-serif;display:grid;place-items:center;text-align:center;padding:8px 14px;cursor:pointer}
+#create,#copy{flex-grow:2;background:#0b7a3b;color:#fff;border:0}
+#clear{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+#edit{background:#fff;color:var(--ink);border:0}
+[hidden]{display:none!important}
+#pic{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 3px var(--sun)}
+#card h2{font-size:30px;margin:0 0 6px}#card img{margin-top:18px}
+#info{margin-top:14px}
+</style>
+<form id="form" novalidate autocomplete="off">
+<label for="name">Tu nombre</label><input id="name" maxlength="50" autocomplete="name" aria-describedby="e0"><p class="err" id="e0"></p>
+<div id="rows"></div>
+<div class="f"><label for="note">Talla, color u otra pista (opcional)</label><input id="note" maxlength="160" placeholder="Camiseta talla M, me gusta el azul"></div>
+<div class="go"><button id="create" type="button">Crear mi tarjeta</button><button id="clear" type="button">Limpiar campos</button></div>
+</form>
+</section>
+<section id="card" hidden>
+<h2 id="done" tabindex="-1">Tu tarjeta está lista</h2>
+<p>Envíala al grupo del amigo navideño.</p>
+<img id="pic" alt="">
+<div class="go"><button id="copy" type="button">Copiar tarjeta</button><button id="edit" type="button">Cambiar algo</button></div>
+<p id="info" role="status"></p>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='amigo-navideno';
+const ex=['Un libro de cuentos','Medias divertidas','Una taza grande'];
+$('rows').innerHTML=[1,2,3].map(n=>`<div class="row"><label for="r${n}">Regalo ${n}</label><input id="r${n}" maxlength="80" placeholder="${ex[n-1]}" aria-describedby="e${n}"><p class="err" id="e${n}"></p></div>`).join('');
+const ids=['name','note','r1','r2','r3'];
+const val=i=>$(i).value.trim();
+let tried=false;
+const check=()=>{
+  let first=null;
+  const set=(i,bad)=>{$(i).setAttribute('aria-invalid',!!bad);if(bad&&!first)first=$(i)};
+  const noName=tried&&!val('name');set('name',noName);$('e0').textContent=noName?'Escribe tu nombre.':'';
+  for(const n of [1,2,3]){
+    const empty=tried&&!val('r'+n);
+    set('r'+n,empty);
+    $('e'+n).textContent=empty?'Escribe esta opción.':'';
+    $('g'+n).classList.toggle('on',!!val('r'+n));
+  }
+  return first;
+};
+const state=()=>Object.fromEntries(ids.map(i=>[i,$(i).value]));
+const draw=check;
+const load=s=>{for(const i of ids)if(typeof s?.[i]==='string')$(i).value=s[i];draw()};
+
+const F='Gabarito,"Trebuchet MS",sans-serif';
+const lines=(c,t,w)=>{
+  const out=[];let l='';
+  for(let word of t.split(/\s+/)){
+    if(c.measureText(l?l+' '+word:word).width<=w){l=l?l+' '+word:word;continue}
+    if(l)out.push(l);
+    while(c.measureText(word).width>w){let k=word.length;while(k>1&&c.measureText(word.slice(0,k)).width>w)k--;out.push(word.slice(0,k));word=word.slice(k)}
+    l=word;
+  }
+  if(l)out.push(l);return out;
+};
+const artImage=async()=>{
+  const g=$('art').cloneNode(true);
+  g.querySelectorAll('.plain').forEach(e=>e.remove());
+  g.setAttribute('xmlns','http://www.w3.org/2000/svg');g.setAttribute('width',1920);g.setAttribute('height',800);
+  const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(g));
+  await im.decode();return im;
+};
+const paint=async()=>{
+  try{await Promise.race([Promise.all([document.fonts.load('800 90px Gabarito'),document.fonts.load('500 50px Gabarito')]),new Promise(r=>setTimeout(r,2500))])}catch{}
+  const art=await artImage(),cv=document.createElement('canvas'),c=cv.getContext('2d'),X=60,W=960,P=64;
+  const wrap=(font,t,w)=>{c.font=font;return lines(c,t,w)};
+  const fn=`800 88px ${F}`,fg=`500 52px ${F}`,fs=`500 40px ${F}`;
+  const name=wrap(fn,val('name'),W-2*P),gifts=[1,2,3].map(n=>wrap(fg,val('r'+n),W-2*P-112)),note=val('note')?wrap(fs,val('note'),W-2*P-60):[];
+  const top=590,gh=gifts.map(g=>Math.max(80,g.length*62)+34);
+  const ph=P+48+name.length*94+34+gh.reduce((a,b)=>a+b,0)+(note.length?note.length*50+74:0)+P-24;
+  cv.width=1080;cv.height=top+ph+150;
+  c.fillStyle='#c4162a';c.fillRect(0,0,cv.width,cv.height);
+  c.textBaseline='middle';c.textAlign='center';c.fillStyle='#fff';c.font=`800 118px ${F}`;c.fillText('Amigo navideño',540,112);
+  c.drawImage(art,X,190,W,400);
+  c.fillStyle='#fff';c.beginPath();c.moveTo(X,top);c.lineTo(X+W,top);c.arcTo(X+W,top+ph,X,top+ph,34);c.arcTo(X,top+ph,X,top,34);c.closePath();c.fill();
+  c.textAlign='left';let y=top+P;
+  const put=(font,col,ls,x,h)=>{c.font=font;c.fillStyle=col;for(const l of ls){c.fillText(l,x,y+h/2);y+=h}};
+  put(fs,'#9c0d20',['La lista de'],X+P,48);
+  put(fn,'#3a0610',name,X+P,94);y+=34;
+  const col=[['#ffc72c','#3a0610'],['#ff9db5','#3a0610'],['#0f8b8d','#fff']];
+  gifts.forEach((g,i)=>{
+    const y0=y,h=gh[i]-34;
+    c.fillStyle=col[i][0];c.beginPath();c.arc(X+P+40,y0+40,40,0,7);c.fill();
+    c.fillStyle=col[i][1];c.font=`800 46px ${F}`;c.textAlign='center';c.fillText(i+1,X+P+40,y0+42);c.textAlign='left';
+    y=y0+(g.length===1?9:0);put(fg,'#3a0610',g,X+P+112,62);y=y0+h+34;
+  });
+  if(note.length){c.fillStyle='#ffe9a8';c.beginPath();c.rect(X+P,y,W-2*P,note.length*50+50);c.fill();y+=25;put(fs,'#3a0610',note,X+P+30,50)}
+  c.textAlign='center';c.font=`800 46px ${F}`;c.fillStyle='#ffd95e';c.fillText('Máximo $50.000 por regalo',540,top+ph+76);
+  return cv;
+};
+let blob=null;
+const HOLD='Mantén presionada la tarjeta y elige Copiar imagen. En computador, haz clic derecho sobre la tarjeta y elige Copiar imagen. Luego pégala donde quieras.';
+$('create').addEventListener('click',async()=>{
+  tried=true;const bad=check();if(bad){bad.focus();return}
+  $('create').disabled=true;$('create').textContent='Creando…';
+  try{
+    const cv=await paint();
+    blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+    $('pic').src=cv.toDataURL('image/png');
+    $('pic').alt='Tarjeta de '+val('name')+': '+[1,2,3].map(n=>val('r'+n)).join(', ');
+    $('info').textContent=HOLD;$('make').hidden=true;$('card').hidden=false;scrollTo(0,0);$('done').focus({preventScroll:true});
+  }catch{$('e3').textContent='No se pudo crear la tarjeta. Intenta otra vez.'}
+  $('create').disabled=false;$('create').textContent='Crear mi tarjeta';
+});
+$('edit').addEventListener('click',()=>{$('card').hidden=true;$('make').hidden=false;scrollTo(0,0);$('name').focus({preventScroll:true})});
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);$('info').textContent='Tarjeta copiada. Pégala donde quieras (Ctrl+V, o mantén presionado y elige Pegar).'}
+  catch{$('info').textContent=HOLD}
+});
+let old=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state()))}catch{}};
+$('clear').addEventListener('click',()=>{
+  if(old){load(old);old=null;$('clear').textContent='Limpiar campos'}
+  else{if(!ids.some(val))return;old=state();tried=false;load({name:'',note:'',r1:'',r2:'',r3:''});$('clear').textContent='Deshacer'}
+  save();
+});
+$('form').addEventListener('input',()=>{old=null;$('clear').textContent='Limpiar campos';draw();try{localStorage.setItem(KEY,JSON.stringify(state()))}catch{}});
+$('form').addEventListener('submit',e=>e.preventDefault());
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+load(saved);
+}
+</script></body></html>
