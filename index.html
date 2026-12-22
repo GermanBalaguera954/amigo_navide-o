@@ -25,7 +25,7 @@ p{margin:0}
 <svg id="art" viewBox="0 0 600 250" role="img" aria-label="Tres regalos que se envuelven a medida que llenas tus opciones">
 <path d="M-10 14Q150 78 300 24T610 18" fill="none" stroke="#6d0615" stroke-width="4"/>
 <g stroke="#6d0615" stroke-width="2"><ellipse cx="60" cy="50" rx="9" ry="13" fill="#ffc72c"/><ellipse cx="150" cy="65" rx="9" ry="13" fill="#ff9db5"/><ellipse cx="240" cy="55" rx="9" ry="13" fill="#5fd0c8"/><ellipse cx="335" cy="28" rx="9" ry="13" fill="#ffc72c"/><ellipse cx="430" cy="21" rx="9" ry="13" fill="#ff9db5"/><ellipse cx="530" cy="35" rx="9" ry="13" fill="#5fd0c8"/></g>
-<rect y="226" width="600" height="24" fill="#9c0d20"/>
+<rect id="shelf" y="226" width="600" height="24" fill="#9c0d20"/>
 <g id="g1"><rect x="50" y="130" width="140" height="100" fill="#d9a066"/><rect x="42" y="112" width="156" height="28" rx="3" fill="#e8b880"/><path d="M160 140h30v90h-30z" fill="#b97f48"/><text class="plain" x="112" y="200" font-size="46" font-weight="800" fill="#7a4a1f" text-anchor="middle">1</text>
 <g class="wrap"><path d="M50 130h140v100H50z" fill="#ffc72c"/><path d="M160 140h30v90h-30z" fill="#e8a800"/><rect x="42" y="112" width="156" height="28" rx="3" fill="#ffd95e"/><path d="M108 112h24v118h-24z" fill="#0f8b8d"/><path d="M120 112C80 116 66 74 90 74s30 38 30 38 6-38 30-38 10 42-30 38z" fill="#13a5a6" stroke="#0a6567" stroke-width="3"/></g></g>
 <g id="g2"><rect x="238" y="96" width="124" height="134" fill="#d9a066"/><rect x="230" y="78" width="140" height="28" rx="3" fill="#e8b880"/><path d="M334 106h28v124h-28z" fill="#b97f48"/><text class="plain" x="292" y="185" font-size="46" font-weight="800" fill="#7a4a1f" text-anchor="middle">2</text>
@@ -78,18 +78,21 @@ h2{font-size:20px;line-height:1.2;margin:28px 0 8px}
 </main>
 <script>
 {
-const $=i=>document.getElementById(i),KEY='amigo-navideno';
+const $=i=>document.getElementById(i);
 const ex=['Un libro de cuentos','Medias divertidas','Una taza grande'];
 const exT=['M','Azul','350 ml'];
 const colors=[{hex:'#c4162a',name:'Rojo'},{hex:'#0b7a3b',name:'Verde'},{hex:'#1d5fa6',name:'Azul'},{hex:'#6b3fa0',name:'Morado'},{hex:'#0f8b8d',name:'Turquesa'},{hex:'#c2185b',name:'Rosado'}];
+const hexToRgb=h=>{const n=parseInt(h.slice(1),16);return [n>>16&255,n>>8&255,n&255]};
+const darken=(hex,f)=>{const[r,g,b]=hexToRgb(hex);return `rgb(${r*f|0},${g*f|0},${b*f|0})`};
 let color=colors[0].hex;
 $('swatches').innerHTML=colors.map(c=>`<button type="button" class="swatch" style="background:${c.hex}" role="radio" aria-checked="false" aria-label="${c.name}" data-color="${c.hex}"></button>`).join('');
 const paintSwatches=()=>$('swatches').querySelectorAll('.swatch').forEach(b=>b.setAttribute('aria-checked',b.dataset.color===color));
+const applyTheme=()=>{document.documentElement.style.setProperty('--red',color);$('shelf').style.fill=darken(color,.62)};
 $('swatches').addEventListener('click',e=>{
   const b=e.target.closest('.swatch');if(!b)return;
-  color=b.dataset.color;paintSwatches();save();
+  color=b.dataset.color;paintSwatches();applyTheme();
 });
-paintSwatches();
+paintSwatches();applyTheme();
 $('rows').innerHTML=[1,2,3].map(n=>`<div class="row"><div class="giftRow"><div class="giftCol"><label for="r${n}">Regalo ${n}</label><input id="r${n}" maxlength="80" placeholder="${ex[n-1]}" aria-describedby="e${n}"></div><div class="tallaCol"><label for="t${n}">Talla o color</label><input id="t${n}" class="talla" maxlength="40" placeholder="${exT[n-1]}"></div></div><p class="err" id="e${n}"></p></div>`).join('');
 const ids=['name','t1','r1','t2','r2','t3','r3'];
 const val=i=>$(i).value.trim();
@@ -108,7 +111,7 @@ const check=()=>{
 };
 const state=()=>({...Object.fromEntries(ids.map(i=>[i,$(i).value])),color});
 const draw=check;
-const load=s=>{for(const i of ids)if(typeof s?.[i]==='string')$(i).value=s[i];if(typeof s?.color==='string')color=s.color;paintSwatches();draw()};
+const load=s=>{for(const i of ids)if(typeof s?.[i]==='string')$(i).value=s[i];if(typeof s?.color==='string')color=s.color;paintSwatches();applyTheme();draw()};
 
 const F='Gabarito,"Trebuchet MS",sans-serif';
 const lines=(c,t,w)=>{
@@ -128,8 +131,6 @@ const artImage=async()=>{
   const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(g));
   await im.decode();return im;
 };
-const hexToRgb=h=>{const n=parseInt(h.slice(1),16);return [n>>16&255,n>>8&255,n&255]};
-const darken=(hex,f)=>{const[r,g,b]=hexToRgb(hex);return `rgb(${r*f|0},${g*f|0},${b*f|0})`};
 const paint=async()=>{
   try{await Promise.race([Promise.all([document.fonts.load('800 90px Gabarito'),document.fonts.load('500 50px Gabarito')]),new Promise(r=>setTimeout(r,2500))])}catch{}
   const art=await artImage(),cv=document.createElement('canvas'),c=cv.getContext('2d'),X=60,W=960,P=64;
@@ -178,15 +179,12 @@ $('copy').addEventListener('click',async()=>{
   catch{$('info').textContent=HOLD}
 });
 let old=null;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state()))}catch{}};
 $('clear').addEventListener('click',()=>{
   if(old){load(old);old=null;$('clear').textContent='Limpiar campos'}
   else{if(!ids.some(val))return;old=state();tried=false;load({name:'',t1:'',r1:'',t2:'',r2:'',t3:'',r3:''});$('clear').textContent='Deshacer'}
-  save();
 });
-$('form').addEventListener('input',()=>{old=null;$('clear').textContent='Limpiar campos';draw();try{localStorage.setItem(KEY,JSON.stringify(state()))}catch{}});
+$('form').addEventListener('input',()=>{old=null;$('clear').textContent='Limpiar campos';draw()});
 $('form').addEventListener('submit',e=>e.preventDefault());
-let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
-load(saved);
+draw();
 }
 </script></body></html>
