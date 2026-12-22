@@ -136,7 +136,7 @@ const paint=async()=>{
   const art=await artImage(),cv=document.createElement('canvas'),c=cv.getContext('2d'),X=60,W=960,P=64;
   const wrap=(font,t,w)=>{c.font=font;return lines(c,t,w)};
   const fn=`800 88px ${F}`,fg=`500 52px ${F}`,fs=`500 40px ${F}`;
-  const giftText=n=>{const t=val('r'+n),ta=val('t'+n);return ta?t+' — '+ta:t};
+  const giftText=n=>{const t=val('r'+n),ta=val('t'+n);return ta?`Regalo: ${t} — Detalles: ${ta}`:`Regalo: ${t}`};
   const name=wrap(fn,val('name'),W-2*P),gifts=[1,2,3].map(n=>wrap(fg,giftText(n),W-2*P-112));
   const top=590,gh=gifts.map(g=>Math.max(80,g.length*62)+34);
   const ph=P+48+name.length*94+34+gh.reduce((a,b)=>a+b,0)+P-24;
@@ -147,7 +147,7 @@ const paint=async()=>{
   c.fillStyle='#fff';c.beginPath();c.moveTo(X,top);c.lineTo(X+W,top);c.arcTo(X+W,top+ph,X,top+ph,34);c.arcTo(X,top+ph,X,top,34);c.closePath();c.fill();
   c.textAlign='left';let y=top+P;
   const put=(font,col,ls,x,h)=>{c.font=font;c.fillStyle=col;for(const l of ls){c.fillText(l,x,y+h/2);y+=h}};
-  put(fs,darken(color,.62),['La lista de'],X+P,48);
+  put(fs,darken(color,.62),['Lista de opciones de'],X+P,48);
   put(fn,'#3a0610',name,X+P,94);y+=34;
   const col=[['#ffc72c','#3a0610'],['#ff9db5','#3a0610'],['#0f8b8d','#fff']];
   gifts.forEach((g,i)=>{
